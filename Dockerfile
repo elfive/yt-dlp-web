@@ -40,15 +40,16 @@ ENV NODE_ENV=production
 # Uncomment the following line in case you want to disable telemetry during runtime.
 ENV NEXT_TELEMETRY_DISABLED=1
 
-RUN apk update && \
-  apk add ffmpeg python3 tzdata && \
-  python3 -m ensurepip && \
-  pip3 install --no-cache --upgrade pip curl-cffi
+RUN apk add --no-cache ffmpeg python3 py3-pip ca-certificates tzdata \
+  && python3 -m venv /opt/venv \
+  && /opt/venv/bin/pip install --no-cache-dir -U pip "yt-dlp[default]" curl-cffi
 
+ENV PATH="/opt/venv/bin:$PATH"
 ENV TZ=Asia/Shanghai
 
-RUN wget https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp_musllinux -O /usr/local/bin/yt-dlp && \
-  chmod a+rx /usr/local/bin/yt-dlp
+# Keep the old binary path working via symlink
+RUN ln -s /opt/venv/bin/yt-dlp /usr/local/bin/yt-dlp \
+  && echo '--js-runtimes node' > /etc/yt-dlp.conf
 
 # Use environment variables in the addgroup and adduser commands
 RUN addgroup --system --gid ${GID:-1001} nodejs && \

@@ -47,14 +47,16 @@ docker compose up -d
 ```
 
 # Change yt-dlp version
-If you change versions, it might not work correctly.
+yt-dlp is installed via pip in the container. Update it with:
 ```BASH
-# To update to nightly from stable executable/binary:
-docker exec -u 0 -it yt-dlp-web /usr/local/bin/yt-dlp --update-to nightly
+# Latest stable
+docker exec -u 0 -it yt-dlp-web /opt/venv/bin/pip install --no-cache-dir -U "yt-dlp[default]"
 
-# Specifying versions, releases: https://github.com/yt-dlp/yt-dlp/releases
-docker exec -u 0 -it yt-dlp-web /usr/local/bin/yt-dlp --update-to stable@<releases date>
-# ex) docker exec -u 0 -it yt-dlp-web /usr/local/bin/yt-dlp --update-to stable@2024.08.06
+# Nightly
+docker exec -u 0 -it yt-dlp-web /opt/venv/bin/pip install --no-cache-dir -U --pre yt-dlp
+
+# Specific version
+docker exec -u 0 -it yt-dlp-web /opt/venv/bin/pip install --no-cache-dir -U "yt-dlp==2024.08.06"
 ```
 
 # iOS Shortcut
@@ -75,7 +77,7 @@ You can open yt-dlp-web in the app's share with a shortcut.<br/>Before using it,
 - macOS Sequoia v15.0.1
 
 # Used stack
-- [yt-dlp v2025.05.22](https://github.com/yt-dlp/yt-dlp)
+- [yt-dlp](https://github.com/yt-dlp/yt-dlp)
 - [ffmpeg v6.0.1](https://ffmpeg.org/)
 - [Next.js v14.2.13](https://nextjs.org/)
 - [React v18.2](https://react.dev/)

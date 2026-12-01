@@ -45,7 +45,8 @@ export class ProcessHelper {
 
       if (
         (!executedCommand.includes('/usr/bin/yt-dlp') &&
-          !executedCommand.includes('/usr/local/bin/yt-dlp')) ||
+          !executedCommand.includes('/usr/local/bin/yt-dlp') &&
+          !executedCommand.includes('/opt/venv/bin/yt-dlp')) ||
         !executedCommand.includes(url)
       ) {
         return false;

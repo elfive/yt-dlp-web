@@ -11,7 +11,7 @@ services:
       - TZ=${GLOBAL_TZ:-Asia/Shanghai}
     volumes:
       # - /etc/localtime:/etc/localtime
-      - /opt/data/container/yt-dlp-webui/plugins:/usr/local/bin/yt-dlp-plugins
+      - /opt/data/container/yt-dlp-webui/plugins:/etc/yt-dlp/plugins
       - /opt/data/container/yt-dlp-webui/config:/etc/yt-dlp/config:r
       - /opt/data/container/yt-dlp-webui/cache:/cache
       - /opt/download/yt-dlp:/downloads
